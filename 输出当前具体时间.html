@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div id="showtime"></div>
+    <script>
+        function getTime() {
+            let time = new Date()
+            let h = time.getHours()
+            h = h < 10 ? '0' + h : h;
+            let m = time.getMinutes()
+            m = m < 10 ? '0' + m : m;
+            let s = time.getSeconds()
+            s = s < 10 ? '0' + s : s;
+            return h + ':' + m + ':' + s;
+        }
+
+        let T = document.getElementById('showtime')
+        function update() {
+            T.innerText = getTime();
+        }
+        update();
+        setInterval(update, 1000);
+
+
+    </script>
+</body>
+
+</html>

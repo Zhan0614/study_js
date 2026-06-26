@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        .tab {
+            width: 1000px;
+            margin: 100px auto;
+        }
+
+        .tab_list {
+            height: 40px;
+            background-color: skyblue;
+        }
+
+        .tab_list ul {
+            display: flex;
+        }
+
+        .tab_list li {
+            flex: 1;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            padding: 0 20px;
+            cursor: pointer;
+            /* width: 120px; */
+        }
+
+        .tab_con {
+            border: 5px solid pink;
+        }
+
+        .tab_list .current {
+            background-color: pink;
+        }
+
+        .tab_con .item {
+            display: none;
+            padding: 20px;
+        }
+
+        /* 用类控制显示，便于 JS 切换和去掉内联样式 */
+        .tab_con .item.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tab">
+        <div class="tab_list">
+            <ul>
+                <li class="current">商品介绍</li>
+                <li>规格参数</li>
+                <li>评论</li>
+                <li>售后</li>
+                <li>推荐</li>
+            </ul>
+        </div>
+        <div class="tab_con">
+            <div class="item active">商品介绍内容</div>
+            <div class="item">规格参数内容</div>
+            <div class="item">评论内容</div>
+            <div class="item">售后内容</div>
+            <div class="item">推荐内容</div>
+        </div>
+    </div>
+</body>
+<script>
+    const lis = document.querySelectorAll('.tab_list li');
+    const items = document.querySelectorAll('.tab_con .item');
+    // for 循环绑定点击事件，使用类切换显示/隐藏
+    for (let i = 0; i < lis.length; i++) {
+        lis[i].onclick = function () {
+            for (let j = 0; j < lis.length; j++) {
+                lis[j].classList.remove('current'); // 删除高亮类
+                items[j].classList.remove('active'); // 隐藏内容
+            }
+            this.classList.add('current');
+            items[i].classList.add('active'); // 显示对应内容
+        }
+    }
+</script>
+
+</html>

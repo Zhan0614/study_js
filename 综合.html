@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/综合.css">
+</head>
+
+<body>
+    <div class="box">
+        <!-- 导航栏和下拉菜单 -->
+        <div class="nav">
+            <div class="nav_L">
+                BBS留言板
+            </div>
+            <div class="nav_R">
+                <ul class="nav_R_main">
+                    <li>
+                        <a href="">首页</a>
+                        <ul>
+                            <li>技术交流</li>
+                            <li>生活杂谈</li>
+                            <li>学习基地</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="">模块</a>
+                        <ul>
+                            <li>技术交流</li>
+                            <li>生活杂谈</li>
+                            <li>学习基地</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="">我的</a>
+                        <ul>
+                            <li>技术交流</li>
+                            <li>生活杂谈</li>
+                            <li>学习基地</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- 轮播图 -->
+        <div class="banner">
+            <img src="./img/4.jpg" alt="" class="active">
+            <img src="./img/5.jpeg" alt="">
+            <img src="./img/6.jpg" alt="">
+            <div class="dots">
+                <span class="active"></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <!-- 留言板 -->
+        <div class="article">
+            <h3>发布新留言</h3>
+            <p>用户名</p>
+            <input type="text" class="txt" placeholder="请输入用户名">
+            <p>留言内容</p>
+            <textarea name="" id="" class="txta" placeholder="请输入留言内容..."></textarea>
+            <br>
+            <button class="sub">发布</button>
+        </div>
+        <!-- 留言内容 -->
+        <div class="article_list">
+            <h3>留言内容</h3>
+            <ul class="article_t">
+            </ul>
+        </div>
+    </div>
+</body>
+<script>
+    // 导航栏和下拉菜单
+    const navs = document.querySelector('.nav_R_main')
+    const lis = navs.children;
+    for (let i = 0; i < lis.length; i++) {
+        lis[i].onmouseenter = function () {
+            this.children[1].style.display = 'block'
+        }
+        lis[i].onmouseleave = function () {
+            this.children[1].style.display = 'none'
+        }
+    }
+    //轮播图
+    const imgs = document.querySelectorAll('.banner img')
+    const dots = document.querySelectorAll('.dots span')
+    let index = 0
+    function show() {
+        for (let i = 0; i < imgs.length; i++) {
+            if (i === index) {
+                imgs[i].classList.add('active')
+            } else {
+                imgs[i].classList.remove('active')
+            }
+        }
+        for (let i = 0; i < imgs.length; i++) {
+            if (i === index) {
+                dots[i].classList.add('active')
+            } else {
+                dots[i].classList.remove('active')
+            }
+        }
+    }
+    function lunbo() {
+        index++
+        if (index >= imgs.length) {
+            index = 0
+        }
+        show()
+    }
+    setInterval(lunbo, 1000);
+    //留言板
+    const btn = document.querySelector('.sub')
+    const id = document.querySelector('.txt')
+    const txta = document.querySelector('.txta')
+    const ul = document.querySelector('.article_t')
+    btn.onclick = function () {
+        if (id.value === '' || txta.value === '') {
+            alert('请填写用户名和留言内容')
+        } else {
+            let li = document.createElement('li')
+            li.innerHTML = '<strong>' + id.value + '</strong><br>' + txta.value
+            // 创建删除按钮
+            let deleteBtn = document.createElement('button')
+            deleteBtn.className = 'remove'
+            deleteBtn.innerHTML = '删除'
+            deleteBtn.onclick = function () {
+                this.parentNode.remove()
+            }
+            li.appendChild(deleteBtn)
+            // 将新留言添加到留言列表的最前面
+            ul.prepend(li)
+            // 清空输入框
+            id.value = ''
+            txta.value = ''
+        }
+    }
+
+</script>
+
+</html>

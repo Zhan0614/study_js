@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .nav {
+            width: 600px;
+            background-color: #eee;
+            margin: 100px auto;
+            display: flex;
+        }
+
+        /*子类选择器，只会选择.nav的直接子元素li */
+        .nav>li {
+            position: relative;
+            background-color: #eee;
+            flex: 1;
+            text-align: center;
+            line-height: 40px;
+        }
+
+        .nav>li:hover {
+            background-color: #ccc;
+        }
+
+        .nav>li>ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <ul class="nav">
+        <li>
+            <a href="#">全部商品分类</a>
+            <ul>
+                <li>手机</li>
+                <li>电视</li>
+                <li>家电</li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#">电脑</a>
+            <ul>
+                <li>笔记本</li>
+                <li>台式机</li>
+                <li>外设</li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#">家电</a>
+            <ul>
+                <li>冰箱</li>
+                <li>电视</li>
+                <li>洗衣机</li>
+            </ul>
+        </li>
+    </ul>
+</body>
+<script>
+    const nav = document.querySelector('.nav');
+    const lis = nav.children;
+    for (let i = 0; i < lis.length; i++) {
+        lis[i].onmouseenter = function () {
+            this.children[1].style.display = 'block';
+        }
+        lis[i].onmouseleave = function () {
+            this.children[1].style.display = 'none';
+        }
+    }
+</script>
+
+</html>

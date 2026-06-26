@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="btn">切换按钮</button>
+
+    <br>
+    <img src="./ldh.jpg" alt="" height="300px" width="300px" title="刘德华">
+
+    <script>
+        let btn = document.getElementById('btn')
+
+        let img = document.querySelector('img')
+        let flex = 1
+        btn.onclick = function () {
+            if (flex === 1) {
+                img.src = "./ldh.jpg"
+                flex = 2
+            } else {
+                img.src = "./zxy.jpg"
+                flex = 1
+            }
+        }
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box {
+            width: 1000px;
+            height: 600px;
+            border: 1px solid pink;
+            margin: 100px auto;
+            position: relative;
+        }
+
+        .box .imglist {
+            width: 100%;
+            height: 100%;
+            position: relative;
+
+        }
+
+        .box .imglist a {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            display: none;
+        }
+
+        .box .imglist a img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .leftbtn,
+        .rightbtn {
+            position: absolute;
+            top: 50%;
+            transform: translate(0, -50%);
+        }
+
+        .leftbtn {
+            left: 10px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .rightbtn {
+            right: 10px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .btnlist {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translate(-50%, 0);
+            display: flex;
+        }
+
+        .btnlist span {
+            background: #ccc;
+            border-radius: 50%;
+            display: block;
+            width: 20px;
+            height: 20px;
+            float: left;
+            margin-right: 10px !important;
+        }
+
+        .btnlist span.active {
+            background: pink !important;
+        }
+
+        .show {
+            display: block !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="imglist">
+            <a href="#" class="show"><img src="./img/5.jpeg" alt=""></a>
+            <a href="#"><img src="./img/2.jpg" alt=""></a>
+            <a href="#"><img src="./img/3.jpeg" alt=""></a>
+            <a href="#"><img src="./img/4.jpg" alt=""></a>
+        </div>
+        <div class="leftbtn">&lt;</div>
+        <div class="rightbtn">&gt;</div>
+        <div class="btnlist">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+    <script>
+        let imglist = document.querySelectorAll('.imglist a')
+        let leftbtn = document.querySelector('.leftbtn')
+        let rightbtn = document.querySelector('.rightbtn')
+        let btnlist = document.querySelectorAll('.btnlist span')
+        let index = 0
+        let time;
+        autoPlay()
+        btnClick()
+        public()
+        function autoPlay() {
+            time = setInterval(() => {
+                for (let i = 0; i < imglist.length; i++) {
+                    imglist[i].classList.remove('show')
+                    btnlist[i].classList.remove('active')
+                }
+                index = index === imglist.length - 1 ? 0 : index + 1
+                imglist[index].classList.add('show')
+                btnlist[index].classList.add('active')
+            }, 3000)
+        }
+        function public() {
+            for (let i = 0; i < imglist.length; i++) {
+                imglist[i].classList.remove('show')
+                btnlist[i].classList.remove('active')
+            }
+            imglist[index].classList.add('show')
+            btnlist[index].classList.add('active')
+        }
+        leftbtn.onclick = function () {
+            clearInterval(time)
+            index == 0 ? index = imglist.length - 1 : index--
+            public()
+            autoPlay()
+        }
+        rightbtn.onclick = function () {
+            clearInterval(time)
+            index == imglist.length - 1 ? index = 0 : index++
+            public()
+            autoPlay()
+        }
+        function btnClick() {
+            for (let i = 0; i < btnlist.length; i++) {
+                btnlist[i].onclick = function () {
+                    clearInterval(time)
+                    index = i
+                    public()
+                    autoPlay()
+                }
+            }
+        }
+
+
+
+    </script>
+</body>
+
+</html>

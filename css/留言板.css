@@ -1,0 +1,60 @@
+* {
+    margin: 0px;
+    padding: 0px;
+}
+
+div {
+    width: 800px;
+    border: 5px solid pink;
+    padding: 10px;
+    margin: 100px auto;
+}
+
+h1 {
+    text-align: center;
+    color: skyblue;
+}
+
+ul {
+    border: 3px solid skyblue;
+    margin: 0 auto;
+    width: 600px;
+    min-height: 300px;
+    margin: 30px auto;
+    border-style: dashed;
+}
+
+textarea {
+    width: 400px;
+    border: 2px solid rgb(247, 91, 117);
+    margin: 0 auto;
+    display: block;
+}
+
+.sub {
+    background-color: skyblue;
+    color: white;
+    width: 200px;
+    height: 30px;
+    border: none;
+    display: block;
+    margin: 20px auto;
+}
+
+li {
+    list-style: none;
+    margin: 15px auto;
+    display: block;
+    background-color: pink;
+    width: 500px;
+    padding: 5px;
+}
+
+.remove {
+    float: right;
+}
+
+img {
+    position: absolute;
+    top: 2px;
+}

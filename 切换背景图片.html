@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: url(./1.jpg) no-repeat center top;
+        }
+
+        #box {
+            width: 820px;
+            height: 200px;
+            margin: 100px auto;
+            border: 5px solid black;
+            /* background-image: url(./1.jpg); */
+        }
+    </style>
+</head>
+
+<body>
+    <div id="box">
+        <img src="./5.jpeg" alt="" width="200px" height="200px">
+        <img src="./2.jpg" alt="" width="200px" height="200px">
+        <img src="./3.jpeg" alt="" width="200px" height="200px">
+        <img src="./4.jpg" alt="" width="200px" height="200px">
+    </div>
+    <script>
+        let imgs = document.querySelectorAll('img')
+        for (let i = 0; i < imgs.length; i++) {
+            imgs[i].onclick = function () {
+                let tp = this.src
+                document.body.style.backgroundImage = `url(${tp})`
+            }
+
+        }
+
+    </script>
+</body>
+
+</html>

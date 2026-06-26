@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/留言板.css">
+</head>
+
+<body>
+    <div>
+        <h1>留言板</h1>
+        <ul></ul>
+        <textarea placeholder="请编辑你的留言"></textarea>
+        <br>
+        <button class="sub">发布</button>
+    </div>
+    <img src="./img/f386b0c0fb2e6f83c2e864c7a8c24331_1488343356905186430.gif" alt="" width="100px">
+</body>
+<script>
+    let btn = document.querySelector('.sub')
+    let text = document.querySelector('textarea')
+    let ul = document.querySelector('ul')
+    btn.onclick = function () {
+        if (text.value === '') {
+            alert('你没有输入内容')
+        } else {
+            let li = document.createElement('li')
+            li.innerHTML = text.value
+            ul.insertBefore(li, ul.children[0])
+            //将文本中的内容清空
+            text.value = ''
+            let button = document.createElement('button')
+            button.className = 'remove'
+            button.innerHTML = '删除'
+            button.onclick = function () {
+                ul.removeChild(this.parentNode)
+            }
+            li.appendChild(button)
+        }
+    }
+    let pic = document.querySelector('img')
+    document.addEventListener('mousemove', function (e) {
+        let x = e.pageX
+        let y = e.pageY
+        // console.log('x');
+        pic.style.left = x + 20 + 'px'
+        pic.style.top = y - 40 + 'px'
+    })
+
+</script>
+
+</html>

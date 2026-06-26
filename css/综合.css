@@ -1,0 +1,210 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f2f3f6;
+}
+
+/* 导航栏和下拉菜单 */
+
+.nav {
+    width: 100%;
+    background-color: #478de5;
+    height: 50px;
+    display: flex;
+    position: relative;
+    z-index: 10;
+    /* 这个属性让 .nav 容器里的子元素垂直方向居中排列 */
+    align-items: center;
+    /* 让左边的 .nav_L 和右边的 .nav_R 两端对齐，中间自动留空 */
+    justify-content: space-between;
+}
+
+.nav_L {
+    font-weight: bold;
+    font-size: large;
+    color: white;
+    margin: 0 100px;
+}
+
+.nav_R {
+    margin: 0 100px;
+}
+
+a {
+    text-decoration: none;
+    color: white
+}
+
+.nav_R_main {
+    display: flex;
+}
+
+.nav_R_main>li {
+    list-style-type: none;
+    margin-right: 20px;
+    flex: 1;
+    position: relative;
+    padding: 2px;
+
+}
+
+.nav_R_main>li>ul {
+    position: absolute;
+    top: 100%;
+    /*表示子菜单的左边与父菜单项的左边对齐 */
+    left: 0;
+    background-color: white;
+    display: none;
+    min-width: 100px;
+    /* 阴影 */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+}
+
+.nav_R_main>li>ul>li {
+    margin-bottom: 10px;
+    padding-left: 10px;
+    padding-top: 5px;
+
+}
+
+.nav_R_main>li:hover {
+    background-color: #569aee;
+}
+
+/* 轮播图 */
+.banner {
+    width: 1200px;
+    height: 500px;
+    border: 5px solid skyblue;
+    margin: 20px auto;
+    position: relative;
+    border-radius: 10px;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    display: none;
+}
+
+.dots {
+    display: flex;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50px);
+}
+
+.dots span {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: rgb(202, 198, 198);
+    margin-left: 10px;
+}
+
+.banner img.active {
+    display: block;
+}
+
+.dots span.active {
+    background-color: rgb(118, 178, 202);
+}
+
+/* 留言板 */
+.article {
+    width: 1100px;
+    min-height: 500px;
+    border: 5px solid skyblue;
+    margin: 15px auto;
+    background-color: white;
+    border-radius: 10px;
+}
+
+h3 {
+    color: #569aee;
+    margin: 20px 15px;
+}
+
+p {
+    font-weight: bold;
+}
+
+p,
+input,
+textarea {
+    margin: 10px 15px;
+}
+
+.txt {
+    width: 96%;
+    height: 35px;
+}
+
+.txta {
+    width: 96%;
+    min-height: 200px;
+}
+
+.sub {
+    background-color: skyblue;
+    color: white;
+    width: 200px;
+    height: 30px;
+    border: none;
+    display: block;
+    margin: 20px auto;
+}
+
+.article_list {
+    width: 1100px;
+    /* 盒子居中 */
+    margin: 15px auto;
+    border: 3px solid skyblue;
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.article_list h3 {
+    /* 下边距为10px */
+    margin: 0 0 10px;
+    color: #569aee;
+}
+
+.article_t {
+    width: 100%;
+    min-height: 200px;
+    list-style: none;
+}
+
+.article_t li {
+    margin: 0 0 10px;
+    display: block;
+    background-color: #edeff0;
+    border-radius: 10px;
+    width: 100%;
+    padding: 15px;
+    position: relative;
+
+}
+
+.remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 70px;
+    height: 30px;
+    background-color: #569aee;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}

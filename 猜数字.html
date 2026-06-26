@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function getRandom(min, max) {
+            return Math.floor(Math.random() * (max - min + 1) + min);
+        }
+        var randomNum = getRandom(1, 10);
+        while (true) {
+            var guess = prompt('请输入一个1-10的数字');
+            if (guess == randomNum) {
+                alert('恭喜你猜对了！');
+                break;
+            } else if (guess < randomNum) {
+                alert('你猜的数字太小了，请再试一次。');
+            } else {
+                alert('你猜的数字太大了，请再试一次。');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <input type="submit" value="取消链接" id="ipt">
+    <a href="" id="a">我的主页</a>
+    <script>
+        let ipt = document.getElementById('ipt')
+        let a = document.getElementById('a')
+        let flag = 0
+        ipt.onclick = function () {
+            if (flag === 0) {
+                ipt.value = '取消链接'
+                a.hrwf = ''
+                flag = 1
+            } else {
+                ipt.value = '恢复链接'
+                a.href = 'http://www.hzc.edu.cn'
+                flag = 0
+            }
+        }
+    </script>
+</body>
+
+</html>

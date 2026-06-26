@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .first {
+            width: 100;
+            height: 100px;
+            background-color: yellow;
+        }
+
+        .change {
+            background-color: purple;
+            color: yellow;
+            font-size: 30px;
+            margin-top: 100px;
+        }
+
+        div {
+            width: 200px;
+            height: 200px;
+            background-color: purple;
+            margin-bottom: 10px;
+        }
+
+        button {
+            margin-left: 10px;
+        }
+
+        .change-border {
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="first">爱上雷神</div>
+    <div class="change"></div>
+    <button class="btn">变成圆</button>
+    <button class="btn">变成方</button>
+
+    <script>
+        let text = document.querySelector('div')
+        text.onclick = function () {
+            this.className = 'change'
+        }
+
+
+        let box = document.getElementsByClassName('change')
+        let btns = document.getElementsByClassName('btn')
+        btns[0].onclick = function () {
+            box[0].classList.add('change-border')
+        }
+        btns[1].onclick = function () {
+            box[0].classList.remove('change-border')
+        }
+    </script>
+</body>
+
+</html>
