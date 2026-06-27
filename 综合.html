@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./综合.css">
+</head>
+
+<body>
+    <div class="box">
+        <!-- 导航栏 -->
+        <div class="nav">
+            <div class="nav_L">
+                <h3>留言板</h3>
+            </div>
+            <div class="nav_R">
+                <ul class="nav_R_main">
+                    <li>
+                        <a href="">首页</a>
+                        <ul>
+                            <li>技术交流</li>
+                            <li>生活杂谈</li>
+                            <li>学习基地</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="">板块</a>
+                        <ul>
+                            <li>技术交流</li>
+                            <li>生活杂谈</li>
+                            <li>学习基地</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="">我的</a>
+                        <ul>
+                            <li>技术交流</li>
+                            <li>生活杂谈</li>
+                            <li>学习基地</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- 轮播图 -->
+        <div class="hander">
+            <img src="./屏幕截图 2026-02-07 173834.png" alt="" class="active">
+            <img src="./屏幕截图 2026-02-10 182921.png" alt="">
+            <img src="./微信图片_20251209135112_47_48.jpg" alt="">
+            <img src="./微信图片_20260525090217_20377_1.jpg" alt="">
+            <div class="dots">
+                <span class="active"></span><span></span><span></span><span></span>
+            </div>
+        </div>
+        <!-- 留言板 -->
+        <div class="liuyan">
+            <h3>发布新留言</h3>
+            <h4>用户名</h4>
+            <input type="text" class="username">
+            <h4>留言内容</h4>
+            <textarea name="" id="" class="txta"></textarea>
+            <button class="btn">留言</button>
+        </div>
+        <!-- 留言内容 -->
+        <div class="bottom">
+            <h3>留言内容：</h3>
+            <ul class="bottom_t"></ul>
+        </div>
+    </div>
+</body>
+<script>
+    // 导航栏
+    const ul = document.querySelector('.nav_R_main')
+    const lis = ul.children
+    for (let i = 0; i < lis.length; i++) {
+        lis[i].onmouseenter = function () {
+            this.children[1].style.display = 'block'
+        }
+        lis[i].onmouseleave = function () {
+            this.children[1].style.display = 'none'
+        }
+
+    }
+
+    //轮播图
+    const imgs = document.querySelectorAll('.hander img')
+    const dots = document.querySelectorAll('.dots span')
+    let index = 0
+    function show() {
+        for (let i = 0; i < imgs.length; i++) {
+            if (i === index) {
+                imgs[i].classList.add('active')
+                dots[i].classList.add('active')
+            } else {
+                imgs[i].classList.remove('active')
+                dots[i].classList.remove('active')
+            }
+        }
+    }
+    function lunbo() {
+        index++
+        if (index >= imgs.length) {
+            index = 0
+        }
+        show()
+    }
+    setInterval(lunbo, 1000);
+    //留言板
+    const txt = document.querySelector('.username')
+    const txta = document.querySelector('.txta')
+    const btn = document.querySelector('.btn')
+    const ult = document.querySelector('.bottom_t')
+    btn.onclick = function () {
+        if (txt.value === '' || txta.value === '') {
+            alert('请输入留言内容和用户名')
+        } else {
+            let li = document.createElement('li')
+            li.innerHTML = '<strong>' + txt.value + '</strong><br>' + txta.value
+            // 删除按钮
+            let delBtn = document.createElement('button')
+            delBtn.className = 'delBtn'
+            delBtn.innerText = '删除'
+            delBtn.onclick = function () {
+                li.remove()
+            }
+            li.appendChild(delBtn)
+            ult.prepend(li)
+            txt.value = ''
+            txta.value = ''
+        }
+    }
+
+</script>
+
+</html>
